@@ -1,6 +1,6 @@
 # Ocean Data ML Platform with RAG
 
-![Tests](https://github.com/ntdai95/Resume-Projects/actions/workflows/ocean-tests.yml/badge.svg)
+![Tests](https://github.com/ntdai95/Ocean-Data-ML-Platform-with-RAG/actions/workflows/tests.yml/badge.svg)
 
 This project is a pipeline that ingests raw NetCDF ocean sensor data from two
 independent providers, harmonizes it with Apache Spark, trains an XGBoost
