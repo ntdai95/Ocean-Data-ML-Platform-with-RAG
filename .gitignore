@@ -7,6 +7,30 @@ __pycache__/
 htmlcov/
 .ipynb_checkpoints/
 
+# Data layers. These rules lived in the parent repository's root .gitignore
+# before this project was split out, so they have to be restated here.
+#
+# Tracked, because the project has to rebuild without the raw NetCDF: NOAA has
+# withdrawn CRCP_Carbonate_Chemistry_Atlantic and CRCP_Subsurface_Temp_USVI
+# from its ERDDAP, so two of the six sources cannot be re-downloaded.
+#   data/silver/     all five canonical variables, 10.8M rows, zstd (93 MB)
+#   data/manifests/  cannot be regenerated without the raw files at all
+#   data/sample/raw/ a 2,000-row slice of each source so a clone can run
+#
+# Ignored: bronze only feeds silver and its observations.parquet is a single
+# 136 MB file, past GitHub's 100 MB ceiling. gold is silver filtered to
+# temperature, so `make features` rebuilds it. index and raw are likewise
+# regenerable or re-downloadable.
+data/*
+!data/silver/
+!data/silver/**
+!data/manifests/
+!data/manifests/**
+!data/sample/
+data/sample/*
+!data/sample/raw/
+!data/sample/raw/**
+
 # MLflow tracking store: machine-local state. Its meta.yaml bakes an ABSOLUTE
 # artifact_location into every experiment, so a committed store makes the repo
 # unrunnable anywhere else (it publishes the author path and, on Linux, MLflow
