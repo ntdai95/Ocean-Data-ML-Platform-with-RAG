@@ -408,7 +408,7 @@ directly from `data/manifests/source_manifest.jsonl`:
 | `noaa_wind.nc` | [coastalscience.noaa.gov/.../pmn](https://coastalscience.noaa.gov/monitoring-and-assessments/pmn/) (NOAA reference embedded in the file) |
 | Baynes Sound met station (air temperature) | [dap.oceannetworks.ca/erddap/tabledap/scalar_1203278](https://dap.oceannetworks.ca/erddap/tabledap/scalar_1203278.html) (Ocean Networks Canada ERDDAP; `scripts/air_temperature_benchmark.py` downloads this one directly) |
 
-Both networks also expose full search catalogs for finding other stations
+Both networks also expose full search catalogues for finding other stations
 or variables: [ONC's ERDDAP](https://dap.oceannetworks.ca/erddap/index.html)
 and [NOAA's ERDDAP](https://www.ncei.noaa.gov/erddap/index.html).
 
