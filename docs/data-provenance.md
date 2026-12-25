@@ -1,7 +1,7 @@
 # Data provenance and recovery
 
 Where the six NetCDF sources came from, which of them no longer resolve,
-and how to rebuild the project without them. Summarised in the
+and how to rebuild the project without them. Summarized in the
 [Data section of the README](../README.md#data).
 
 ### Re-downloading the six files, and what no longer resolves

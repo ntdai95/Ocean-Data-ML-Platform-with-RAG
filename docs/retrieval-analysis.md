@@ -1,7 +1,7 @@
 # Retrieval evaluation in detail
 
 Why the two metric families disagree and whether the embedding model
-matters on this corpus. Summarised in the
+matters on this corpus. Summarized in the
 [RAG retrieval section of the README](../README.md#rag-retrieval).
 
 ### The two metric families disagree, and the weaker one flatters
@@ -47,7 +47,7 @@ including the ranked document ids, are in
 ### Does the choice of embedding model matter here
 
 `scripts/compare_retrievers.py` scores the same queries against four
-sentence-transformers models. The pipeline was already parameterised by
+sentence-transformers models. The pipeline was already parameterized by
 model name, so this is a loop rather than a rewrite.
 
 | Model | hit@k | term recall | doc hit@k | recall@k | MRR | nDCG@k |

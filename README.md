@@ -103,7 +103,7 @@ six-week window behaves like a smooth, near-diffusive process: the current
 reading already carries most of the available information about the near
 future, and there is little genuine local trend to extrapolate. The
 lag-difference trend feature and the cross-sensor context let XGBoost fit
-fine-grained patterns in the training period's chronological 80%; at longer
+detailed patterns in the training period's chronological 80%; at longer
 horizons those patterns increasingly describe training-period noise rather
 than anything that recurs in the held-out final 20%, so the model's error compounds while persistence's does not: persistence never had a training period to overfit in the first place. Full numbers, including MAE and R²
 at every horizon, are in `artifacts/reports/horizon_experiment.json`; the
@@ -207,7 +207,7 @@ negative and a positive case.
 
 The corpus is small by construction, 6 source files plus 4 experiment
 reports (model metrics, hyperparameter search, and both horizon
-benchmarks), so a retrieval eval here can't claim what a large-scale
+benchmarks), so a retrieval eval here can't claim what a large
 benchmark would. It's sized and scored to be honest about that, not to produce a clean
 number: `scripts/run_rag_benchmark.py` runs 10
 natural-language questions (not paraphrases of the target labels, and
@@ -591,5 +591,5 @@ This endpoint reports both halves of the system in one place, the forecasting me
 
 - No forecast horizon tested (1 second to 2 hours) beats naive persistence on this ocean temperature sensor; the deployed `/predict` model is a working pipeline, not a genuinely predictive one. (Air temperature at the same regional network does show real forecasting skill at 3-12 hour horizons (see above) but that comparison isn't wired into the API.)
 - The core ocean pipeline covers one region and six weeks of data, so it does not test generalization across seasons or locations. The air temperature comparison covers a different four-and-a-half-month window at a nearby site, not the same period.
-- RAG evaluation is 10 hand-written queries over a 10-document corpus, not a large-scale benchmark. See the caveats in the RAG retrieval section above.
+- RAG evaluation is 10 hand-written queries over a 10-document corpus, not a large benchmark. See the caveats in the RAG retrieval section above.
 - Spark runs on a single machine (`local[*]`), not on a real cluster.
